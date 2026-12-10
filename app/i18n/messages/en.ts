@@ -13,7 +13,7 @@ export const en = {
       "Free URL shortener whose links leave in-app browsers like Instagram's and open YouTube, Spotify or your real browser. Passwords, expiry dates, QR codes and click stats included.",
     privacyTitle: "Privacy policy · Nuto",
     privacyDescription:
-      "What data Nuto processes and why: account and link data, click counts by country and user agent, no stored IP addresses, and encrypted link passwords.",
+      "What data Nuto processes and why: your account, your links and the clicks they get, with no stored IP addresses and with link passwords encrypted.",
     disclaimerTitle: "Disclaimer · Nuto",
     disclaimerDescription:
       "Nuto is a free, non-commercial URL shortener. Read how it handles user-created links, what content is prohibited and how to report an abusive short link.",
