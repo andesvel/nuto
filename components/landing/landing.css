@@ -1,0 +1,151 @@
+/*
+ * Landing only (imported by app/routes/home.tsx): what scrolls, animates or
+ * changes color. The rest of the landing is plain Tailwind.
+ */
+
+.lp-title {
+  font-weight: 800;
+  font-size: clamp(25px, 3vw, 38px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Hero: one screen, minus the header and a banner if there is one */
+.lp-hero {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: calc(100svh - 4rem - env(safe-area-inset-top) - var(--lp-banner, 0px));
+}
+
+[role="region"] ~ .lp {
+  --lp-banner: 53px;
+}
+
+.lp-lockup-area {
+  display: grid;
+  align-items: center;
+}
+
+.lp-lockup {
+  position: relative;
+  width: max-content;
+  margin-left: -0.035em;
+  font-weight: 800;
+  font-size: min(45.5vw, 620px, 70svh);
+  line-height: 0.73;
+  letter-spacing: -0.035em;
+  color: var(--primary);
+  user-select: none;
+}
+
+.lp-lockup [data-letter] {
+  display: inline-block;
+  transform-origin: 0 0;
+}
+
+.lp-dimi {
+  position: absolute;
+  left: 0.34em;
+  top: 0.3em;
+  font-size: 0.128em;
+  letter-spacing: -0.04em;
+  color: var(--foreground);
+}
+
+.lp-hero-body {
+  /* Over the name, whose letters reach further than they look */
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 20px 5vw;
+  padding-block: 24px 34px;
+}
+
+.lp-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  height: 56px;
+  padding-top: 12px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+
+/* Layer for the hero's animations, over everything in it */
+.lp-wall {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.lp-wall:empty {
+  display: none;
+}
+
+.lp-wall-box {
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  word-break: break-all;
+  color: var(--lp-junk);
+  padding-top: 8px;
+}
+
+.lp-wall-box span {
+  display: inline-block;
+  transform-origin: 0 0;
+}
+
+.lp-wall-box[data-intro] {
+  height: 100%;
+  overflow: hidden;
+  font-size: clamp(38px, 5.5vw, 84px);
+  background: var(--background);
+  /* The page's own JavaScript plays the intro; if it never arrives, the
+     hero shows up anyway (see INTRO_DEADLINE_MS) */
+  animation: lp-wall-away 0.3s 4s forwards;
+}
+
+.lp-wall-box .lp-wall-key {
+  color: var(--foreground);
+}
+
+.lp-wall-box .lp-wall-name {
+  color: var(--primary);
+}
+
+:root {
+  --lp-junk: #c4c4cd;
+}
+
+.dark {
+  --lp-junk: #4a4a52;
+}
+
+@keyframes lp-wall-away {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 640px) {
+  .lp-lockup-area {
+    align-items: end;
+    padding-bottom: 20px;
+  }
+
+  .lp-lockup {
+    font-size: 45vw;
+  }
+
+  .lp-hero-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

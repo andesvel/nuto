@@ -78,14 +78,22 @@ export const es: Messages = {
     reportBug: "Reportar un error",
   },
   hero: {
-    titleStart: "Deja de perder visitas en los torpes navegadores",
-    titleInApp: "internos",
-    titleEnd: "de las apps",
-    subtitle:
-      "Links cortos para tu bio y tus publicaciones. Cuando alguien los toca dentro de Instagram o TikTok, se saltan el navegador interno y abren YouTube, Spotify o el navegador de esa persona.",
     getStarted: "Empezar",
-    learnMore: "Más información",
-    howItWorks: "Cómo funciona",
+  },
+  landing: {
+    hero: {
+      lockup: "diminuto, acortado a nuto",
+      title: "Links cortos que se abren en la app",
+      body: "Nuto viene de diminuto: acortamos hasta el nombre. Si alguien toca tu link dentro de Instagram, sale a YouTube, a Spotify o a su navegador.",
+      inputLabel: "Tu link largo",
+      placeholder: "Pega tu link más largo",
+      shorten: "Acortar",
+      hint: "Pega uno y míralo encoger.",
+      result: (before: number, after: number) =>
+        `De ${before} caracteres a ${after}.`,
+      saveSignedOut: "Crear cuenta y guardarlo",
+      saveSignedIn: "Guardarlo en tu panel",
+    },
   },
   howItWorks: {
     title: "Cómo funciona",
@@ -129,13 +137,6 @@ export const es: Messages = {
     disclaimerBefore: "Revisa el",
     disclaimerLink: "aviso legal",
     disclaimerAfter: "antes de compartir contenido sensible.",
-  },
-  nameOrigin: {
-    title: "¿Qué significa “Nuto”?",
-    bodyStart:
-      "Viene de “diminuto”. Tomamos tus URLs largas y desordenadas y las hacemos",
-    bodyEnd:
-      "para que sean fáciles de compartir y nunca se rompan en las apps del celular.",
   },
   faq: {
     title: "Preguntas frecuentes",

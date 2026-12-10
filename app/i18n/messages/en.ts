@@ -78,14 +78,22 @@ export const en = {
     reportBug: "Report a bug",
   },
   hero: {
-    titleStart: "Stop losing visitors to clunky",
-    titleInApp: "in-app",
-    titleEnd: "browsers",
-    subtitle:
-      "Short links for your bio and posts. Tapped inside Instagram or TikTok, they skip the built-in browser and open YouTube, Spotify or the visitor's own browser instead.",
     getStarted: "Get started",
-    learnMore: "Learn more",
-    howItWorks: "How it works",
+  },
+  landing: {
+    hero: {
+      lockup: "diminuto, shortened to nuto",
+      title: "Short links that open in the app",
+      body: "Nuto is short for diminuto, Spanish for tiny: we even shortened the name. When someone taps your link inside Instagram, it gets out to YouTube, Spotify or their own browser.",
+      inputLabel: "Your long link",
+      placeholder: "Paste your longest link",
+      shorten: "Shorten",
+      hint: "Paste one and watch it shrink.",
+      result: (before: number, after: number) =>
+        `From ${before} characters to ${after}.`,
+      saveSignedOut: "Create an account and keep it",
+      saveSignedIn: "Save it to your dashboard",
+    },
   },
   howItWorks: {
     title: "How it works",
@@ -129,12 +137,6 @@ export const en = {
     disclaimerBefore: "Please review the",
     disclaimerLink: "disclaimer",
     disclaimerAfter: "before sharing sensitive content.",
-  },
-  nameOrigin: {
-    title: "What does “Nuto” mean?",
-    bodyStart:
-      "It's short for “diminuto”, the Spanish word for tiny. We take your messy URLs and make them",
-    bodyEnd: "so they're easy to share and never break in mobile apps.",
   },
   faq: {
     title: "Frequently asked questions",
