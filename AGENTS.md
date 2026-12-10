@@ -137,7 +137,7 @@ Social sign-in (GitHub, Google) is configured in the Clerk dashboard; the app ho
 
 - `/dashboard/analytics` is its own route next to `/dashboard` (tabs in the header), so the links page never runs analytics queries. `getAnalytics` aggregates in one D1 batch scoped to the user's links and range; bounded ranges return hourly UTC buckets that the client regroups by the viewer's time zone (`utils/analytics-series.ts`), so charts render after hydration.
 - The live view polls `/api/analytics/live` every 15 s while the tab is visible. It reads only the last hour of clicks; keep it that way, the free plan's D1 read budget depends on it.
-- Charts are plain SVG/CSS (`components/analytics/`), themed with the `--chart-*` tokens, animated only under `prefers-reduced-motion: no-preference`, and each has a visually hidden table.
+- Charts are plain SVG/CSS (`components/analytics/`), themed with the `--chart-*` tokens, animated only under `prefers-reduced-motion: no-preference`, and each has a visually hidden table. Put `sr-only` on a wrapper `<div>`, never on the `<table>`: tables ignore its 1px height, so they stay invisible but lengthen the page.
 
 ## UI conventions
 
