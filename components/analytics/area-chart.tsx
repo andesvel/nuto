@@ -173,17 +173,21 @@ export function AreaChart({
           </span>
         </div>
       )}
-      <table className="sr-only">
-        <caption>{caption}</caption>
-        <tbody>
-          {points.map((p) => (
-            <tr key={p.key}>
-              <th scope="row">{formatDate(p.date)}</th>
-              <td>{p.clicks}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {/* On the wrapper: a table ignores sr-only's 1px height and would
+          lengthen the page. */}
+      <div className="sr-only">
+        <table>
+          <caption>{caption}</caption>
+          <tbody>
+            {points.map((p) => (
+              <tr key={p.key}>
+                <th scope="row">{formatDate(p.date)}</th>
+                <td>{p.clicks}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
