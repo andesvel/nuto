@@ -139,6 +139,15 @@ Social sign-in (GitHub, Google) is configured in the Clerk dashboard; the app ho
 - The live view polls `/api/analytics/live` every 15 s while the tab is visible. It reads only the last hour of clicks; keep it that way, the free plan's D1 read budget depends on it.
 - Charts are plain SVG/CSS (`components/analytics/`), themed with the `--chart-*` tokens, animated only under `prefers-reduced-motion: no-preference`, and each has a visually hidden table. Put `sr-only` on a wrapper `<div>`, never on the `<table>`: tables ignore its 1px height, so they stay invisible but lengthen the page.
 
+## Landing
+
+- `components/landing/` with its own `landing.css` (imported only by `app/routes/home.tsx`, classes prefixed `lp-`). Plain CSS there is for what scrolls, animates or changes color; everything else is Tailwind. No animation library.
+- The simulator runs the real redirect rule: `decideOpen` (`utils/open-rule.ts`, no user agent parsing) is shared with `openDecision`, and `openOutcome` (`utils/open-outcome.ts`) turns its answer into what the visitor would see. Don't write app-by-app claims in the copy that the rule doesn't back.
+- The hero's intro is created before the first paint by an inline script with the nonce (`components/landing/hero-animation.ts`), once per browser session and never with reduced motion. React renders its container empty and leaves it alone.
+- What a visitor types on the landing (a long link, a short code) survives sign-up through `sessionStorage` (`utils/link-draft.ts`) and prefills the dashboard's "New link" dialog.
+- The header adapts to what's behind it (`use-header-tone.ts`). New huge text that passes under it needs `data-ink` so it counts as background.
+- `public/og.png` and `og-es.png` are screenshots of the hero's name on white; regenerate both when the name or tagline changes.
+
 ## UI conventions
 
 - Browser page translators (Chrome's "Translate this page", Safari, Firefox) replace React's text nodes. Text that changes or is rendered conditionally gets its own element (`<span>Deleting</span>`, not a bare string next to an icon), and text that changes in place is keyed by its value (`<span key={count}>`), so React swaps the element instead of touching a node the translator replaced. `utils/translator-guard.ts`, installed in `app/entry.client.tsx`, is only the safety net.
