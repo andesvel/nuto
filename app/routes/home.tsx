@@ -2,11 +2,11 @@ import * as React from "react";
 import type { Route } from "./+types/home";
 import Header from "@components/header";
 import "@components/landing/landing.css";
+import { Closing } from "@components/landing/closing";
 import { Hero } from "@components/landing/hero";
 import Footer from "@/components/footer";
 import { Showcase } from "@components/landing/showcase";
 import { useHeaderTone } from "@components/landing/use-header-tone";
-import { CtaSection } from "@/components/cta-section";
 import { Faq } from "@/components/faq";
 import { ogImage, pageMeta, SITE_NAME, SITE_URL } from "@/utils/seo";
 import {
@@ -93,12 +93,10 @@ export default function Home() {
       <main className="grow">
         <Hero />
         <Showcase />
-        <div className="c-root flex flex-col items-center">
-          <Faq />
-          <CtaSection />
-        </div>
+        <Faq />
+        <Closing />
       </main>
-      <Footer />
+      <Footer onLanding />
     </div>
   );
 }

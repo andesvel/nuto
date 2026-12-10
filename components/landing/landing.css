@@ -699,6 +699,47 @@
   transform: none;
 }
 
+/* The last screen. The footer continues it below. */
+.lp-closing {
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - 3.25rem);
+  padding-block: 96px 56px;
+  color: #fff;
+  background: var(--primary);
+}
+
+.lp-blank {
+  display: flex;
+  align-items: baseline;
+  margin: 6px 0 0 -0.04em;
+  font-weight: 800;
+  font-size: min(11vw, 150px);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+}
+
+.lp-blank input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 1.16em;
+  padding: 0;
+  border-bottom: 0.05em solid #fff;
+  outline: 0;
+  letter-spacing: inherit;
+  caret-color: #fff;
+}
+
+.lp-blank input:focus {
+  border-bottom-color: #16144a;
+}
+
+.lp-blank input::placeholder {
+  color: #fff;
+  opacity: 0.5;
+}
+
 @media (max-width: 640px) {
   .lp-lockup-area {
     align-items: end;
@@ -775,6 +816,19 @@
 
   .lp-bars {
     max-height: 240px;
+  }
+
+  .lp-closing {
+    min-height: calc(100svh - 10.5rem);
+  }
+
+  .lp-blank {
+    flex-direction: column;
+    font-size: 19vw;
+  }
+
+  .lp-blank input {
+    flex: none;
   }
 }
 

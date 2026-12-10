@@ -77,9 +77,6 @@ export const es: Messages = {
     privacy: "Política de privacidad",
     reportBug: "Reportar un error",
   },
-  hero: {
-    getStarted: "Empezar",
-  },
   landing: {
     hero: {
       lockup: "diminuto, acortado a nuto",
@@ -171,9 +168,17 @@ export const es: Messages = {
         body: "Clics por hora, país, app y teléfono. Nunca guardamos la IP. Datos de ejemplo.",
       },
     },
+    closing: {
+      title: "El tuyo empieza aquí",
+      placeholder: "tulink",
+      action: "Crear mi link",
+      hint: "Gratis. Solo necesitas una cuenta.",
+      tooShort: "Usa al menos 4 caracteres.",
+      reserved: "Esa palabra está reservada, prueba otra.",
+    },
   },
   faq: {
-    title: "Preguntas frecuentes",
+    title: "Preguntas",
     items: [
       {
         question: "¿Qué es un navegador interno?",
@@ -183,7 +188,7 @@ export const es: Messages = {
       {
         question: "¿Cómo abre Nuto los links en la app nativa?",
         answer:
-          "Nuto revisa dónde se tocó el link. En Android, los links de apps que conoce (YouTube, Spotify, Apple Music, SoundCloud, Deezer, Twitch, Netflix, Instagram, X, WhatsApp, Telegram, Amazon, Google Maps y otras) se abren en esa app, o en la web si no está instalada. En iPhone, los links de YouTube, Spotify y WhatsApp abren sus apps. Todo lo demás sale de navegadores internos como Instagram, TikTok o Facebook hacia Safari o Chrome. En computadoras es una redirección normal.",
+          "Nuto revisa dónde se tocó el link. En Android, los links de apps que conoce (YouTube, Spotify, Apple Music, SoundCloud, Deezer, Twitch, Netflix, Instagram, X, WhatsApp, Telegram, Amazon, Google Maps y otras) se abren en esa app, o en la web si no está instalada. En iPhone, los links salen del navegador interno hacia tu navegador, con un botón que abre YouTube, Spotify o WhatsApp. Algunas apps, como TikTok en iPhone, no dejan salir a los links: ahí Nuto explica cómo hacerlo a mano. En computadoras es una redirección normal.",
       },
       {
         question: "¿Nuto es gratis?",
@@ -203,13 +208,9 @@ export const es: Messages = {
       {
         question: "¿Qué registra Nuto cuando alguien hace clic en un link?",
         answer:
-          "Solo la hora, el país de la visita y el user agent del navegador, para que puedas ver el conteo de clics. Nuto nunca guarda direcciones IP.",
+          "La hora, el país de la visita, el user agent del navegador, el tipo de dispositivo y si llegó por un código QR o desde una app. Es lo que ves en tus estadísticas. Nuto nunca guarda direcciones IP.",
       },
     ],
-  },
-  cta: {
-    title: "¿Listo para empezar?",
-    body: "Crea una cuenta gratis y empieza a acortar links que se abren en el lugar correcto.",
   },
   dashboard: {
     noResults: (query: string) => `No hay resultados para “${query}”.`,

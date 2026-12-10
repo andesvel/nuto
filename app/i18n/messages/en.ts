@@ -77,9 +77,6 @@ export const en = {
     privacy: "Privacy policy",
     reportBug: "Report a bug",
   },
-  hero: {
-    getStarted: "Get started",
-  },
   landing: {
     hero: {
       lockup: "diminuto, shortened to nuto",
@@ -173,9 +170,17 @@ export const en = {
         body: "Clicks by hour, country, app and phone. We never store the IP. Sample data.",
       },
     },
+    closing: {
+      title: "Yours starts here",
+      placeholder: "yourlink",
+      action: "Create my link",
+      hint: "Free. All you need is an account.",
+      tooShort: "Make it at least 4 characters.",
+      reserved: "That word is reserved, try another one.",
+    },
   },
   faq: {
-    title: "Frequently asked questions",
+    title: "Questions",
     items: [
       {
         question: "What is an in-app browser?",
@@ -185,7 +190,7 @@ export const en = {
       {
         question: "How does Nuto open links in the native app?",
         answer:
-          "Nuto checks where the link was tapped. On Android, links to apps it knows (YouTube, Spotify, Apple Music, SoundCloud, Deezer, Twitch, Netflix, Instagram, X, WhatsApp, Telegram, Amazon, Google Maps and others) open in that app, or on the web if it isn't installed. On iPhone, YouTube, Spotify and WhatsApp links open their apps. Everything else leaves in-app browsers like Instagram, TikTok or Facebook for Safari or Chrome. Computers get a normal redirect.",
+          "Nuto checks where the link was tapped. On Android, links to apps it knows (YouTube, Spotify, Apple Music, SoundCloud, Deezer, Twitch, Netflix, Instagram, X, WhatsApp, Telegram, Amazon, Google Maps and others) open in that app, or on the web if it isn't installed. On iPhone, links leave the in-app browser for your own browser, with a button that opens YouTube, Spotify or WhatsApp. Some apps, like TikTok on iPhone, don't let links out: there, Nuto explains how to do it by hand. Computers get a normal redirect.",
       },
       {
         question: "Is Nuto free?",
@@ -205,13 +210,9 @@ export const en = {
       {
         question: "What does Nuto record when someone clicks a link?",
         answer:
-          "Only the time, the visitor's country and their browser's user agent, so you can see click counts. Nuto never stores IP addresses.",
+          "The time, the visitor's country, their browser's user agent, the kind of device, and whether they came from a QR code or from inside an app. That's what your analytics show. Nuto never stores IP addresses.",
       },
     ],
-  },
-  cta: {
-    title: "Ready to begin?",
-    body: "Create a free account and start shortening links that open in the right place.",
   },
   dashboard: {
     noResults: (query: string) => `No results for “${query}”.`,

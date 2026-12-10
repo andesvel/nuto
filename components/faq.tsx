@@ -1,5 +1,5 @@
-import React from "react";
-import { ChevronDown } from "lucide-react";
+import * as React from "react";
+import { Plus } from "lucide-react";
 import { useT } from "@/app/i18n";
 
 // The same items feed the landing's FAQPage JSON-LD, so the structured
@@ -7,22 +7,22 @@ import { useT } from "@/app/i18n";
 export function Faq() {
   const t = useT();
   return (
-    <section id="faq" className="w-full py-16 scroll-mt-20">
-      <div className="mx-auto max-w-3xl">
-        <h2 className="text-2xl sm:text-3xl font-bold text-center">
+    <section id="faq" className="c-root scroll-mt-16 py-[clamp(64px,10vw,130px)]">
+      <div className="grid gap-x-[6vw] gap-y-7 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
+        <h2 className="text-[clamp(38px,6vw,84px)] leading-none font-extrabold tracking-[-0.04em]">
           {t.faq.title}
         </h2>
-        <div className="mt-8 divide-y rounded-lg border bg-background">
+        <div className="divide-y border-b">
           {t.faq.items.map(({ question, answer }) => (
-            <details key={question} className="group px-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium [&::-webkit-details-marker]:hidden">
-                <h3>{question}</h3>
-                <ChevronDown
+            <details key={question} className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
+                <h3 className="text-[17px] font-semibold">{question}</h3>
+                <Plus
                   aria-hidden
-                  className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+                  className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
                 />
               </summary>
-              <p className="pb-4 text-sm text-muted-foreground text-pretty">
+              <p className="max-w-[64ch] pb-5 text-muted-foreground text-pretty">
                 {answer}
               </p>
             </details>
