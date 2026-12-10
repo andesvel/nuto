@@ -10,10 +10,10 @@ export const es: Messages = {
   meta: {
     homeTitle: "Nuto · Links cortos que se abren en la app",
     homeDescription:
-      "Acortador de links gratis: tus links se saltan el navegador interno de Instagram y TikTok y abren YouTube, Spotify y Apple Music en sus apps. Incluye links con contraseña y con fecha de vencimiento.",
+      "Acortador de links gratis: tus links salen de navegadores internos como el de Instagram y abren YouTube, Spotify o tu navegador. Con contraseña, vencimiento, códigos QR y estadísticas.",
     privacyTitle: "Política de privacidad · Nuto",
     privacyDescription:
-      "Qué datos procesa Nuto y para qué: datos de la cuenta y de los links, clics por país y user agent, sin guardar direcciones IP, y contraseñas de links cifradas.",
+      "Qué datos procesa Nuto y para qué: tu cuenta, tus links y los clics que reciben, sin guardar direcciones IP y con las contraseñas de los links cifradas.",
     disclaimerTitle: "Aviso legal · Nuto",
     disclaimerDescription:
       "Nuto es un acortador de links gratuito y sin fines comerciales. Conoce cómo trata los links que crean los usuarios, qué contenido está prohibido y cómo reportar un link abusivo.",
@@ -26,12 +26,13 @@ export const es: Messages = {
     appDescription:
       "Acortador de links que escapa de los navegadores internos de las apps y abre YouTube, Spotify y otros links en sus apps nativas.",
     features: [
-      "Escapa del navegador interno de Instagram, TikTok y Facebook",
-      "Abre links de YouTube, Spotify, Netflix, Amazon y más de 20 apps en sus apps nativas",
+      "Sale del navegador interno de Instagram, Facebook, Threads y otras apps",
+      "Abre links de YouTube, Spotify, Netflix, Amazon y más de 20 apps en sus apps nativas en Android",
       "Códigos cortos personalizados",
       "Links con contraseña",
       "Links con fecha de vencimiento",
-      "Conteo de clics",
+      "Códigos QR",
+      "Estadísticas de clics sin guardar direcciones IP",
     ],
   },
   common: {
@@ -77,68 +78,108 @@ export const es: Messages = {
     privacy: "Política de privacidad",
     reportBug: "Reportar un error",
   },
-  hero: {
-    titleStart: "Deja de perder visitas en los torpes navegadores",
-    titleInApp: "internos",
-    titleEnd: "de las apps",
-    subtitle:
-      "Links cortos para tu bio y tus publicaciones. Cuando alguien los toca dentro de Instagram o TikTok, se saltan el navegador interno y abren YouTube, Spotify o el navegador de esa persona.",
-    getStarted: "Empezar",
-    learnMore: "Más información",
-    howItWorks: "Cómo funciona",
-  },
-  howItWorks: {
-    title: "Cómo funciona",
-    intro:
-      "Instagram, TikTok y Facebook abren los links en un navegador interno y apretado donde nadie tiene sesión iniciada. Nuto los manda a la app o al navegador que ya usan.",
-    steps: [
-      {
-        title: "Acorta tu link",
-        body: "Pega un link de YouTube, Spotify o cualquier otra URL. Elige un código corto o deja que Nuto genere uno.",
+  landing: {
+    hero: {
+      lockup: "diminuto, acortado a nuto",
+      title: "Links cortos que se abren en la app",
+      body: "Nuto viene de diminuto: acortamos hasta el nombre. Si alguien toca tu link dentro de Instagram, sale a YouTube, a Spotify o a su navegador.",
+      inputLabel: "Tu link largo",
+      placeholder: "Pega tu link más largo",
+      shorten: "Acortar",
+      hint: "Pega uno y míralo encoger.",
+      result: (before: number, after: number) =>
+        `De ${before} caracteres a ${after}.`,
+      saveSignedOut: "Crear cuenta y guardarlo",
+      saveSignedIn: "Guardarlo en tu panel",
+    },
+    showcase: {
+      title: "Qué hace distinto a un link de Nuto",
+      words: ["video", "vence", "clave", "qr", "clics"],
+      trapped: {
+        title: "Un link normal se queda atrapado en Instagram",
+        body: "Se abre en un navegador apretado, sin sesión iniciada y lejos de la app.",
+        action: "Sácalo de ahí",
+        browser: "Navegador de la app",
+        stuck: "Este video no cabe",
+        signIn: "Inicia sesión para verlo",
       },
-      {
-        title: "Compártelo donde quieras",
-        body: "Ponlo en tu bio de Instagram, en un comentario de TikTok o en una historia.",
-      },
-      {
-        title: "Se abre en la app correcta",
-        body: "Cuando alguien lo toca dentro de una app, Nuto se salta el navegador interno y abre su navegador de verdad o la app nativa.",
-      },
-    ],
-  },
-  features: {
-    title: "Por qué Nuto",
-    items: {
-      bypass: {
-        title: "Sin navegadores internos",
-        body: "Los toques desde Instagram, TikTok o Facebook salen del navegador interno y se abren en Safari o en el navegador predeterminado del teléfono.",
-      },
-      native: {
-        title: "Abre las apps nativas",
-        body: "En Android, YouTube, Spotify, Netflix, Twitch, Instagram, X, WhatsApp, Telegram, Amazon, Google Maps y más se abren directo en sus apps. En iPhone, YouTube, Spotify y WhatsApp.",
-      },
-      password: {
-        title: "Links con contraseña",
-        body: "Quien lo visite escribe una contraseña antes de ser redirigido. Se guarda cifrada con hash, y los intentos fallidos repetidos tienen un límite.",
+      simulator: {
+        inApp: "Si tocan tu link en",
+        onPhone: "desde",
+        goesTo: "y va a",
+        appLabel: "App",
+        phoneLabel: "Teléfono",
+        destinationLabel: "Destino",
+        yourSite: "tu web",
+        exampleCode: "video",
+        verdicts: {
+          none: "Sale solo",
+          maybe: "Sale solo",
+          tap: "Sale con un toque",
+          menu: "Hay que sacarlo a mano",
+        },
+        targets: {
+          app: (name: string) => `la app de ${name}`,
+          safari: "Safari",
+          browser: "el navegador del teléfono",
+        },
+        stops: { safari: "Safari", browser: "Su navegador" },
+        details: {
+          none: (_app: string, target: string) =>
+            `Nuto abre ${target} sin mostrar nada en el medio.`,
+          maybe: (app: string, target: string) =>
+            `Nuto abre ${target} apenas carga. Si ${app} lo frena, queda un botón.`,
+          tap: (app: string, target: string) =>
+            `${app} solo deja salir si la persona toca. Nuto le pone un botón hacia ${target}.`,
+          menu: (app: string) =>
+            `${app} bloquea la salida. Nuto explica cómo salir desde el menú y deja copiar el link.`,
+        },
+        noApp: "Si no tiene la app, abre la web.",
+        offersApp: (name: string) => `También ofrece un botón directo a ${name}.`,
       },
       expiry: {
-        title: "Links que vencen",
-        body: "Elige una fecha y hora; después de eso, el link deja de redirigir. El panel muestra los clics y la última visita de cada link.",
+        title: "Este link vence en segundos",
+        expired: "Ya venció",
+        body: "Eliges fecha y hora. Después, deja de llevar a cualquier parte.",
+      },
+      password: {
+        locked: {
+          title: "Este link pide contraseña",
+          body: "Solo entra quien la sabe. Prueba con “nuto”.",
+        },
+        wrong: {
+          title: "Esa no es",
+          body: "Aquí no entra cualquiera. Prueba con “nuto”.",
+        },
+        open: {
+          title: "Contraseña correcta",
+          body: "Aquí tu visita ya estaría viendo el link de verdad.",
+        },
+        label: "Contraseña",
+        enter: "Entrar",
+        lockAgain: "Cerrar otra vez",
+      },
+      qr: {
+        title: "Cada link trae su QR",
+        body: "Escanea este, sí funciona. Y Nuto sabe cuándo alguien llegó por él.",
+        label: "Código QR que abre nuto.dev",
+      },
+      clicks: {
+        title: "Sabes a qué hora te visitan",
+        body: "Clics por hora, país, app y teléfono. Nunca guardamos la IP. Datos de ejemplo.",
       },
     },
-    disclaimerBefore: "Revisa el",
-    disclaimerLink: "aviso legal",
-    disclaimerAfter: "antes de compartir contenido sensible.",
-  },
-  nameOrigin: {
-    title: "¿Qué significa “Nuto”?",
-    bodyStart:
-      "Viene de “diminuto”. Tomamos tus URLs largas y desordenadas y las hacemos",
-    bodyEnd:
-      "para que sean fáciles de compartir y nunca se rompan en las apps del celular.",
+    closing: {
+      title: "El tuyo empieza aquí",
+      placeholder: "tulink",
+      action: "Crear mi link",
+      hint: "Gratis. Solo necesitas una cuenta.",
+      tooShort: "Usa al menos 4 caracteres.",
+      reserved: "Esa palabra está reservada, prueba otra.",
+    },
   },
   faq: {
-    title: "Preguntas frecuentes",
+    title: "Preguntas",
     items: [
       {
         question: "¿Qué es un navegador interno?",
@@ -148,7 +189,7 @@ export const es: Messages = {
       {
         question: "¿Cómo abre Nuto los links en la app nativa?",
         answer:
-          "Nuto revisa dónde se tocó el link. En Android, los links de apps que conoce (YouTube, Spotify, Apple Music, SoundCloud, Deezer, Twitch, Netflix, Instagram, X, WhatsApp, Telegram, Amazon, Google Maps y otras) se abren en esa app, o en la web si no está instalada. En iPhone, los links de YouTube, Spotify y WhatsApp abren sus apps. Todo lo demás sale de navegadores internos como Instagram, TikTok o Facebook hacia Safari o Chrome. En computadoras es una redirección normal.",
+          "Nuto revisa dónde se tocó el link. En Android, los links de apps que conoce (YouTube, Spotify, Apple Music, SoundCloud, Deezer, Twitch, Netflix, Instagram, X, WhatsApp, Telegram, Amazon, Google Maps y otras) se abren en esa app, o en la web si no está instalada. En iPhone, los links salen del navegador interno hacia tu navegador, con un botón que abre YouTube, Spotify o WhatsApp. Algunas apps, como TikTok en iPhone, no dejan salir a los links: ahí Nuto explica cómo hacerlo a mano. En computadoras es una redirección normal.",
       },
       {
         question: "¿Nuto es gratis?",
@@ -168,13 +209,9 @@ export const es: Messages = {
       {
         question: "¿Qué registra Nuto cuando alguien hace clic en un link?",
         answer:
-          "Solo la hora, el país de la visita y el user agent del navegador, para que puedas ver el conteo de clics. Nuto nunca guarda direcciones IP.",
+          "La hora, el país de la visita, el user agent del navegador, el tipo de dispositivo y si llegó por un código QR o desde una app. Es lo que ves en tus estadísticas. Nuto nunca guarda direcciones IP.",
       },
     ],
-  },
-  cta: {
-    title: "¿Listo para empezar?",
-    body: "Crea una cuenta gratis y empieza a acortar links que se abren en el lugar correcto.",
   },
   dashboard: {
     noResults: (query: string) => `No hay resultados para “${query}”.`,

@@ -1,0 +1,26 @@
+name: "Bug · Error"
+description: "Something doesn't work in Nuto · Algo no funciona en Nuto"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "This report is public. Write in English or Spanish. · Este reporte es público. Escribe en español o en inglés."
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened? · ¿Qué pasó?"
+      description: "And what did you expect? Screenshots help. · ¿Y qué esperabas? Las capturas ayudan."
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: "Where? · ¿Dónde?"
+      description: "The page, or the short link. · La página, o el link corto."
+      placeholder: "nuto.dev/dashboard"
+  - type: input
+    id: device
+    attributes:
+      label: "Device and app · Dispositivo y app"
+      description: "If you opened a link from an app, which one. · Si abriste un link desde una app, cuál."
+      placeholder: "iPhone 15, Instagram"
