@@ -154,6 +154,7 @@ Social sign-in (GitHub, Google) is configured in the Clerk dashboard; the app ho
 - Short codes, URLs, passwords and the brand name carry `translate="no"`.
 - QR codes are generated in the browser (`utils/qr.ts` with `uqr`, dialog lazy-loaded from the link card) and encode `/<slug>?q`. Keep the `?q` marker: printed codes can't be changed later, and it's how a scan is told apart from a tap.
 - Inside an in-app browser on iOS/Android, the first page of the browser session leaves for the device's browser from the root loader (`app/lib/site-escape.server.ts`; a session cookie prevents loops): Android through an intent, iOS through `/_open?to=<path>` (the same escape page). Afterwards `components/in-app-escape.tsx` shows a banner whose button is a real link to the escape URL, since a tap is what these browsers allow.
+- Every error page is `components/error-page.tsx`, laid out like the landing's hero and rendered by the root error boundary. It replaces `App`, so there's no ClerkProvider around it: no Clerk hooks or components there. A short link that doesn't exist offers to create it, through the same `sessionStorage` draft as the landing.
 - The root error boundary reloads the page once (per 30 s) when a client navigation fails to decode its data or load a chunk, and shows the error's name and message under "Technical details".
 - Dates go through `components/local-date.tsx`: the server can't know the visitor's time zone or locale, so it renders a fixed UTC format and the client swaps in the local one after hydration.
 
