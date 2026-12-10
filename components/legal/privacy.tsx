@@ -1,5 +1,6 @@
 import * as React from "react";
 import type { Locale } from "@/app/i18n";
+import { ISSUES_URL } from "@/utils/report-urls";
 
 // Legal prose is written per language rather than split into strings.
 export function PrivacyContent({ locale }: { locale: Locale }) {
@@ -155,7 +156,7 @@ function PrivacyEn() {
           For privacy requests or questions, please open an issue at{" "}
           <a
             className="underline"
-            href="https://github.com/andesvel/nuto/issues"
+            href={ISSUES_URL}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -321,7 +322,7 @@ function PrivacyEs() {
           Para solicitudes o preguntas sobre privacidad, abre un issue en{" "}
           <a
             className="underline"
-            href="https://github.com/andesvel/nuto/issues"
+            href={ISSUES_URL}
             target="_blank"
             rel="noopener noreferrer"
           >

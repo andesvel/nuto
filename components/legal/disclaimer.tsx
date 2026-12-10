@@ -1,14 +1,12 @@
 import * as React from "react";
 import type { Locale } from "@/app/i18n";
 import { Button } from "@/components/ui/button";
-
-const REPORT_ABUSE_URL =
-  "https://github.com/andesvel/nuto/issues/new?assignees=&labels=abuse&title=%5BABUSE%5D%20Report%20short%20link&body=Add%20the%20short%20code%20or%20the%20full%20URL%20and%20the%20reason%20(offense%2C%20malicious%20software%2C%20piracy%2C%20etc.).";
+import { REPORT_LINK_URL } from "@/utils/report-urls";
 
 function ReportAbuseButton({ children }: { children: React.ReactNode }) {
   return (
     <Button asChild>
-      <a href={REPORT_ABUSE_URL} target="_blank" rel="noopener noreferrer">
+      <a href={REPORT_LINK_URL} target="_blank" rel="noopener noreferrer">
         {children}
       </a>
     </Button>
