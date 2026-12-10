@@ -3,9 +3,7 @@ import { Link } from "react-router";
 import { ExternalLink } from "lucide-react";
 import { Separator } from "@ui/separator";
 import { localizedPath, useLocale, useT } from "@/app/i18n";
-
-const REPORT_BUG_URL =
-  "https://github.com/andesvel/nuto/issues/new?assignees=&labels=bug&template=bug_report.md&title=";
+import { REPORT_BUG_URL } from "@/utils/report-urls";
 
 export default function Footer({ onLanding }: { onLanding?: boolean }) {
   return onLanding ? <LandingFooter /> : <PageFooter />;

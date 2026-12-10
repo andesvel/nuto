@@ -1,0 +1,33 @@
+name: "Link report · Reporte de link"
+description: "A short link leads to something harmful · Un link corto lleva a algo dañino"
+title: "Link report: "
+labels: ["link report"]
+body:
+  - type: markdown
+    attributes:
+      value: "This report is public, so don't include personal data. · Este reporte es público: no incluyas datos personales."
+  - type: input
+    id: link
+    attributes:
+      label: "Short link · Link corto"
+      description: "Only the nuto.dev link, not where it leads. · Solo el link de nuto.dev, no adónde lleva."
+      placeholder: "nuto.dev/example"
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: "Reason · Motivo"
+      options:
+        - "Phishing or scam · Phishing o estafa"
+        - "Malware"
+        - "Piracy · Piratería"
+        - "Spam"
+        - "Other · Otro"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Details · Detalles"
+      description: "Optional. · Opcional."

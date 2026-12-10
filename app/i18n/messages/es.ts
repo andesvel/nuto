@@ -13,7 +13,7 @@ export const es: Messages = {
       "Acortador de links gratis: tus links salen de navegadores internos como el de Instagram y abren YouTube, Spotify o tu navegador. Con contraseña, vencimiento, códigos QR y estadísticas.",
     privacyTitle: "Política de privacidad · Nuto",
     privacyDescription:
-      "Qué datos procesa Nuto y para qué: datos de la cuenta y de los links, clics por país y user agent, sin guardar direcciones IP, y contraseñas de links cifradas.",
+      "Qué datos procesa Nuto y para qué: tu cuenta, tus links y los clics que reciben, sin guardar direcciones IP y con las contraseñas de los links cifradas.",
     disclaimerTitle: "Aviso legal · Nuto",
     disclaimerDescription:
       "Nuto es un acortador de links gratuito y sin fines comerciales. Conoce cómo trata los links que crean los usuarios, qué contenido está prohibido y cómo reportar un link abusivo.",
