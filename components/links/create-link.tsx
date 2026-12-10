@@ -6,6 +6,7 @@ import { ExpirationPicker } from "@components/links/expiration-picker";
 
 import { generateShortCode } from "@utils/generate-short-code";
 import { validateShortCode } from "@/utils/validate-short-code";
+import { takeLinkDraft } from "@/utils/link-draft";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -30,15 +31,20 @@ export default function CreateLink({
   children,
   linkCount,
   linkLimit,
+  openFromDraft = false,
 }: {
   children?: React.ReactNode;
   linkCount?: number;
   linkLimit?: number | null;
+  /** Opens by itself with what the visitor typed on the landing, if anything */
+  openFromDraft?: boolean;
 }) {
   const t = useT();
   const fetcher = useFetcher();
   const busy = fetcher.state !== "idle";
   const [open, setOpen] = useState(false);
+  const atLimit =
+    linkCount !== undefined && linkLimit != null && linkCount >= linkLimit;
   const [expires, setExpires] = useState(false);
   const [hasPassword, setHasPassword] = useState(false);
   const [viewPassword, setViewPassword] = useState(false);
@@ -64,6 +70,18 @@ export default function CreateLink({
     password: "",
     date: "",
   });
+
+  useEffect(() => {
+    if (!openFromDraft || atLimit) return;
+    const draft = takeLinkDraft();
+    if (!draft) return;
+    setFormData((current) => ({
+      ...current,
+      longUrl: draft.longUrl,
+      shortCode: draft.shortCode || generateShortCode(),
+    }));
+    setOpen(true);
+  }, []);
 
   const shortCodeValidation = validateShortCode(formData.shortCode);
   const { isValid, isReserved, hasValidChars } = shortCodeValidation;
@@ -128,11 +146,7 @@ export default function CreateLink({
         {children ? (
           children
         ) : (
-          <Button
-            disabled={
-              linkCount !== undefined && linkLimit != null && linkCount >= linkLimit
-            }
-          >
+          <Button disabled={atLimit}>
             <Plus strokeWidth={2} />
             <span className="hidden md:inline-block">{t.linkForm.newLink}</span>
           </Button>

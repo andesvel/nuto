@@ -189,7 +189,11 @@ export default function Header({
                 {sort && onSortChange && (
                   <SortLinks value={sort} onChange={onSortChange} />
                 )}
-                <CreateLink linkCount={linkCount} linkLimit={linkLimit} />
+                <CreateLink
+                  linkCount={linkCount}
+                  linkLimit={linkLimit}
+                  openFromDraft
+                />
               </div>
             </header>
           )}
