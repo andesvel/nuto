@@ -323,3 +323,10 @@
     transform: translateY(6px);
   }
 }
+
+/* The zeros of the error page (components/error-page.tsx) */
+@keyframes shorten {
+  from {
+    font-size: 1em;
+  }
+}

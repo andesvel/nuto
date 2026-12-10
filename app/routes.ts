@@ -21,4 +21,5 @@ export default [
   route("api/analytics/live", "routes/api.analytics.live.ts"),
   route("p/:slug", "routes/link-gate.tsx"),
   route(":slug", "routes/redirect.ts"),
+  route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;

@@ -7,7 +7,6 @@ import {
   Scripts,
   ScrollRestoration,
   useLocation,
-  useNavigate,
   useRouteLoaderData,
 } from "react-router";
 import { rootAuthLoader } from "@clerk/react-router/ssr.server";
@@ -17,8 +16,7 @@ import { esES } from "@clerk/localizations";
 
 import { Toaster } from "@/components/ui/sonner";
 import { THEME_BOOT_SCRIPT } from "@/utils/theme";
-import { Button } from "@/components/ui/button";
-import { House } from "lucide-react";
+import { ErrorPage, type ErrorKind } from "@/components/error-page";
 
 import type { Route } from "./+types/root";
 // Self-hosted Inter (variable, with optical sizing): no render-blocking
@@ -29,8 +27,6 @@ import "./app.css";
 // The upright latin subset is what every page renders first; preloading it
 // lets the text paint in Inter instead of swapping from the fallback font.
 import interLatinUrl from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url";
-import Header from "@/components/header";
-import Footer from "@/components/footer";
 import { LanguageBanner } from "@/components/language-banner";
 import { useNonce } from "./nonce";
 import { InAppEscape } from "@/components/in-app-escape";
@@ -40,15 +36,16 @@ import {
   DEFAULT_LOCALE,
   isLocale,
   LOCALE_TAGS,
-  localizedPath,
   preferredLocale,
   resolveLocale,
-  useLocale,
   useT,
 } from "@/app/i18n";
 
-export function meta(): Route.MetaDescriptors {
-  return [{ title: "Nuto" }];
+// Also the title of the error page, which no route's own meta reaches
+export function meta({ error }: Route.MetaArgs): Route.MetaDescriptors {
+  return [
+    { title: isRouteErrorResponse(error) ? `${error.status} · Nuto` : "Nuto" },
+  ];
 }
 
 export const links: Route.LinksFunction = () => [
@@ -148,37 +145,29 @@ const RECOVERABLE_ERROR =
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const t = useT();
-  const locale = useLocale();
   const { pathname } = useLocation();
-  const navigate = useNavigate();
-  let statusCode: number | undefined;
-  let message = t.errorPage.oops;
-  let details = t.errorPage.unexpected;
-  let stack: string | undefined;
+  const status = isRouteErrorResponse(error) ? error.status : undefined;
+  // Short-link pages (/p/:slug) explain what happened to the link itself
+  const kind: ErrorKind =
+    status === 410
+      ? "linkExpired"
+      : status === 404
+        ? pathname.startsWith("/p/")
+          ? "linkNotFound"
+          : "pageNotFound"
+        : "unexpected";
+
   // Name and message of an unexpected error, collapsed under the page so a
   // screenshot from a phone (where there's no console) says what broke.
-  // Server errors arrive already sanitized in production; no stack shown.
+  // Server errors arrive already sanitized in production; the stack is only
+  // shown in development.
   let technical: string | undefined;
-
-  if (isRouteErrorResponse(error)) {
-    statusCode = error.status;
-    // Short-link pages (/p/:slug) explain what happened to the link itself
-    const isLink = pathname.startsWith("/p/");
-    if (error.status === 404) {
-      message = t.errorPage.notFoundTitle;
-      details = isLink ? t.errorPage.linkNotFound : t.errorPage.notFound;
-    } else if (error.status === 410) {
-      message = t.errorPage.expiredTitle;
-      details = t.errorPage.expired;
-    } else {
-      message = t.errorPage.error;
-    }
-  } else if (import.meta.env.DEV && error && error instanceof Error) {
-    details = error.message;
-    stack = error.stack;
-  } else if (error) {
+  if (error && !isRouteErrorResponse(error)) {
     technical =
       error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+    if (import.meta.env.DEV && error instanceof Error && error.stack) {
+      technical = error.stack;
+    }
   }
 
   React.useEffect(() => {
@@ -201,41 +190,18 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }, [error]);
 
   return (
-    <div className="flex flex-col items-center min-h-dvh justify-between antialiased">
-      <Header hideSession />
-      <main className="flex flex-col gap-4 justify-center p-10 -mt-50 max-w-[512px]">
-        <h1 className="text-2xl font-bold font-mono">
-          {statusCode && <span>{statusCode}</span>} <span>{message}</span>
-        </h1>
-        <p>{details}</p>
-        {stack && (
-          <pre className="w-full p-4 overflow-x-auto">
-            <code>{stack}</code>
-          </pre>
-        )}
-        {technical && (
-          <details className="text-xs text-muted-foreground">
-            <summary className="cursor-pointer">{t.errorPage.technical}</summary>
-            <pre className="mt-2 whitespace-pre-wrap break-words font-mono">
-              {technical}
-            </pre>
-          </details>
-        )}
-        <Button
-          type="button"
-          className="mt-4 group"
-          onClick={() =>
-            navigate(localizedPath(locale, "/"), {
-              replace: true,
-              viewTransition: true,
-            })
-          }
+    <ErrorPage kind={kind} status={status}>
+      {technical && (
+        <details
+          open={import.meta.env.DEV}
+          className="mt-4 text-xs text-muted-foreground"
         >
-          <House className="h-4 w-4 duration-200 group-hover:-translate-y-0.5" />
-          {t.errorPage.goHome}
-        </Button>
-      </main>
-      <Footer />
-    </div>
+          <summary className="cursor-pointer">{t.errorPage.technical}</summary>
+          <pre className="mt-2 max-h-60 overflow-auto whitespace-pre-wrap break-words font-mono">
+            {technical}
+          </pre>
+        </details>
+      )}
+    </ErrorPage>
   );
 }

@@ -383,14 +383,24 @@ export const en = {
     checking: "Checking...",
   },
   errorPage: {
-    oops: "Oops!",
-    error: "Error",
-    unexpected: "An unexpected error occurred.",
-    notFoundTitle: "Not found",
-    notFound: "The requested page could not be found.",
-    linkNotFound: "This short link doesn't exist.",
-    expiredTitle: "Expired",
-    expired: "This short link has expired.",
+    linkNotFound: {
+      title: "This link goes nowhere",
+      body: "Check that it's spelled right.",
+    },
+    linkExpired: {
+      title: "This link has expired",
+      body: "Whoever made it gave it an end date, and it has passed.",
+    },
+    pageNotFound: {
+      title: "There's nothing here",
+      body: "This page doesn't exist, or it isn't here anymore.",
+    },
+    unexpected: {
+      title: "Something broke",
+      body: "It wasn't you. Try again in a moment.",
+    },
+    linkAvailable: "Check that it's spelled right. Or take it: it's available.",
+    createLink: "Create this link",
     goHome: "Go home",
     technical: "Technical details",
   },
