@@ -383,14 +383,24 @@ export const es: Messages = {
     checking: "Verificando...",
   },
   errorPage: {
-    oops: "¡Ups!",
-    error: "Error",
-    unexpected: "Ocurrió un error inesperado.",
-    notFoundTitle: "No encontrado",
-    notFound: "No pudimos encontrar la página que buscas.",
-    linkNotFound: "Este link corto no existe.",
-    expiredTitle: "Vencido",
-    expired: "Este link corto ya venció.",
+    linkNotFound: {
+      title: "Este link no lleva a ninguna parte",
+      body: "Revisa que esté bien escrito.",
+    },
+    linkExpired: {
+      title: "Este link ya venció",
+      body: "Quien lo creó le puso una fecha, y ya pasó.",
+    },
+    pageNotFound: {
+      title: "Aquí no hay nada",
+      body: "Esta página no existe, o ya no está aquí.",
+    },
+    unexpected: {
+      title: "Algo se rompió",
+      body: "No fuiste tú. Vuelve a intentarlo en un momento.",
+    },
+    linkAvailable: "Revisa que esté bien escrito. O quédatelo: está libre.",
+    createLink: "Crear este link",
     goHome: "Ir al inicio",
     technical: "Detalles técnicos",
   },
