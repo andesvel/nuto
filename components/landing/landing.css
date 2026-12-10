@@ -135,6 +135,509 @@
   }
 }
 
+/*
+ * Showcase: a track to scroll through and a deck that stays on screen,
+ * changing with data-scene. Each scene is a ground and an ink.
+ */
+.lp-track {
+  position: relative;
+  /* A screen, five steps (STEP in showcase.tsx) and a rest on the last one */
+  height: calc(100svh + 5 * 75svh + 45svh);
+}
+
+.lp-deck {
+  --ground: #0c0c0e;
+  --ink: #fff;
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100svh;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--ground);
+  transition:
+    background-color 0.45s,
+    color 0.3s;
+}
+
+.lp-deck[data-scene="1"] {
+  --ground: var(--primary);
+  /* Dark until the flood below covers it */
+  background: #0c0c0e;
+}
+
+.lp-deck[data-scene="2"] {
+  --ground: #dddcff;
+  --ink: #1b1966;
+}
+
+.lp-deck[data-scene="3"] {
+  --ground: #18181b;
+}
+
+.dark .lp-deck[data-scene="3"] {
+  --ground: #050506;
+}
+
+.lp-deck[data-scene="4"] {
+  --ground: #fff;
+  --ink: #18181b;
+}
+
+.dark .lp-deck[data-scene="4"] {
+  --ground: #2b2b30;
+  --ink: #f8f8f8;
+}
+
+.lp-deck[data-scene="5"] {
+  --ground: #b5b3ff;
+  --ink: #16144a;
+}
+
+.lp-deck[data-unlocked] {
+  --ground: var(--primary);
+}
+
+.lp-flood,
+.lp-flood-vault {
+  position: absolute;
+  inset: 0;
+  background: var(--primary);
+}
+
+/* Scene 1 bursts out of the built-in browser of scene 0 */
+.lp-flood {
+  clip-path: inset(52% 6% 0 64% round 18px);
+  opacity: 0;
+  transition:
+    clip-path 0.65s cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 0.35s;
+}
+
+.lp-deck:not([data-scene="0"]) .lp-flood {
+  clip-path: inset(0);
+}
+
+.lp-deck[data-scene="1"] .lp-flood {
+  opacity: 1;
+}
+
+/* And the right password, out of the padlock */
+.lp-flood-vault {
+  clip-path: circle(0 at var(--x, 80%) var(--y, 60%));
+  transition: clip-path 0.45s ease-in;
+}
+
+.lp-deck[data-unlocked] .lp-flood-vault {
+  clip-path: circle(150vmax at var(--x, 80%) var(--y, 60%));
+  transition: clip-path 0.9s cubic-bezier(0.3, 0.6, 0.2, 1);
+}
+
+.lp-cue {
+  position: relative;
+  z-index: 1;
+  padding-top: calc(5.25rem + env(safe-area-inset-top));
+}
+
+.lp-url {
+  position: relative;
+  height: 1.24em;
+  margin-left: -0.04em;
+  font-weight: 800;
+  font-size: min(11vw, 17svh, 150px);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.lp-url-old,
+.lp-url-new {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition:
+    opacity 0.3s,
+    transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.lp-url-old {
+  color: #7d7d88;
+}
+
+.lp-url-new {
+  opacity: 0;
+  transform: translateY(0.25em);
+}
+
+.lp-deck:not([data-scene="0"]) .lp-url-old {
+  opacity: 0;
+  transform: translateY(-0.25em);
+}
+
+.lp-deck:not([data-scene="0"]) .lp-url-new {
+  opacity: 1;
+  transform: none;
+}
+
+.lp-slot {
+  display: inline-grid;
+}
+
+.lp-slot b {
+  grid-area: 1 / 1;
+  font-weight: 800;
+  opacity: 0;
+  transform: translateY(0.4em);
+  transition:
+    opacity 0.2s,
+    transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.lp-slot b[data-place="past"] {
+  transform: translateY(-0.4em);
+}
+
+.lp-slot b[data-place="here"] {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.06s;
+}
+
+.lp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 14px;
+}
+
+.lp-chips button {
+  height: 36px;
+  padding: 0 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.lp-chips button[aria-pressed="true"] {
+  color: var(--ground);
+  background: var(--ink);
+}
+
+.lp-deck :is(button, select):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.lp-scenes {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.lp-scene {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 20px 5vw;
+  padding-block: 24px max(34px, env(safe-area-inset-bottom));
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition:
+    opacity 0.22s,
+    transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1),
+    visibility 0s 0.22s;
+}
+
+.lp-scene[data-active] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.4s 0.12s,
+    transform 0.55s cubic-bezier(0.2, 0.9, 0.2, 1) 0.12s;
+}
+
+.lp-scene p {
+  max-width: 44ch;
+  margin-block: 10px 18px;
+}
+
+.lp-scene .lp-scene-button {
+  color: var(--ground);
+  background: var(--ink);
+}
+
+.lp-picture {
+  align-self: stretch;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: end;
+  justify-items: end;
+  min-height: 0;
+}
+
+.lp-webview {
+  display: flex;
+  flex-direction: column;
+  align-self: end;
+  width: min(380px, 100%);
+  /* Runs off the bottom of the screen */
+  height: calc(100% + 34px);
+  max-height: 460px;
+  margin-bottom: -34px;
+  overflow: hidden;
+  border-radius: 18px 18px 0 0;
+  color: #18181b;
+  background: #fff;
+}
+
+.lp-webview-bar {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  height: 48px;
+  border-bottom: 2px solid #e4e4e7;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.lp-webview-bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 62%;
+  height: 2px;
+  background: var(--primary);
+}
+
+.lp-webview-bar small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: #63636b;
+}
+
+.lp-webview-page {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  /* Wider than the window it's in */
+  margin: 14px -90px 0 14px;
+  padding-right: 90px;
+  border-radius: 12px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: #26262b;
+}
+
+.lp-webview-page span {
+  padding: 6px 14px;
+  border: 1px solid #6b6b75;
+  border-radius: 7px;
+}
+
+.lp-scene-simulator {
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.lp-sentence {
+  padding-top: 1svh;
+  font-weight: 800;
+  font-size: clamp(26px, min(4.6vw, 7svh), 62px);
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+}
+
+.lp-sentence select {
+  appearance: none;
+  field-sizing: content;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 0.07em solid #b9b8ff;
+  background: none;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.lp-sentence select:hover {
+  border-color: #fff;
+}
+
+.lp-sentence option {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: #18181b;
+  background: #fff;
+}
+
+.lp-route {
+  align-self: center;
+  display: grid;
+  grid-template-columns: auto minmax(12px, 1fr) auto minmax(12px, 1fr) auto;
+  align-items: center;
+  font-weight: 700;
+  font-size: clamp(13px, 1.9vw, 24px);
+  letter-spacing: -0.02em;
+}
+
+.lp-route span {
+  padding: 0.5em 0.85em;
+  border: 2px solid #fff;
+  border-radius: 99px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.lp-route span:last-child {
+  color: #2a28a8;
+  background: #fff;
+}
+
+.lp-route hr {
+  width: 100%;
+  border: 0;
+  border-top: 3px solid #fff;
+}
+
+.lp-route hr[data-effort="tap"] {
+  border-top-style: dashed;
+}
+
+.lp-route hr[data-effort="menu"] {
+  border-top-style: dotted;
+  opacity: 0.45;
+}
+
+.lp-verdict {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 28px;
+}
+
+.lp-scene .lp-verdict p {
+  max-width: 64ch;
+  margin: 0;
+}
+
+.lp-countdown {
+  font-weight: 800;
+  font-size: min(24vw, 40svh, 320px);
+  line-height: 0.75;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-picture.lp-vault {
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 20px;
+}
+
+.lp-padlock {
+  height: 100%;
+  max-width: 100%;
+  max-height: 270px;
+  overflow: visible;
+}
+
+.lp-padlock-shackle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 22;
+  transform-origin: 145px 100px;
+  transition: transform 0.5s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.lp-padlock-hole {
+  fill: var(--ground);
+  transition: fill 0.5s;
+}
+
+.lp-padlock[data-open] .lp-padlock-shackle {
+  transform: translateY(-20px) rotate(22deg);
+}
+
+.lp-padlock[data-open] {
+  animation: lp-hop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes lp-hop {
+  40% {
+    transform: translateY(-10px) scale(1.04);
+  }
+}
+
+/* The form and the button that replaces it take the same spot */
+.lp-vault-controls {
+  display: grid;
+  justify-items: end;
+  width: 100%;
+  max-width: 400px;
+}
+
+.lp-vault-controls > * {
+  grid-area: 1 / 1;
+  transition: opacity 0.25s;
+}
+
+.lp-vault-controls:not([data-open]) > :last-child,
+.lp-vault-controls[data-open] > :first-child {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.lp-qr {
+  height: 100%;
+  max-width: 100%;
+  max-height: 340px;
+  border-radius: 12px;
+  fill: #18181b;
+  background: #fff;
+}
+
+.lp-bars {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  width: 100%;
+  height: 100%;
+  max-height: 320px;
+}
+
+.lp-bars i {
+  flex: 1;
+  border-radius: 4px 4px 0 0;
+  background: #16144a;
+  transform: scaleY(0.04);
+  transform-origin: bottom;
+  transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.lp-scene[data-active] .lp-bars i {
+  transform: none;
+}
+
 @media (max-width: 640px) {
   .lp-lockup-area {
     align-items: end;
@@ -147,5 +650,90 @@
 
   .lp-hero-body {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-url {
+    height: 2.24em;
+    font-size: min(19vw, 10svh);
+    white-space: normal;
+  }
+
+  .lp-url-old {
+    width: 100%;
+    word-break: break-all;
+  }
+
+  .lp-slot {
+    display: grid;
+  }
+
+  .lp-chips {
+    gap: 6px;
+    padding-top: 8px;
+  }
+
+  .lp-chips button {
+    padding: 0 11px;
+  }
+
+  .lp-scene {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+    padding-block: 18px max(24px, env(safe-area-inset-bottom));
+  }
+
+  .lp-scene p {
+    margin-bottom: 12px;
+  }
+
+  .lp-scene-simulator {
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  }
+
+  .lp-verdict {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-webview {
+    height: calc(100% + 24px);
+    margin-bottom: -24px;
+  }
+
+  .lp-countdown {
+    font-size: min(44vw, 24svh);
+  }
+
+  .lp-padlock {
+    max-height: 190px;
+  }
+
+  .lp-qr {
+    max-height: 200px;
+  }
+
+  .lp-bars {
+    max-height: 240px;
+  }
+}
+
+/* Too short to pin: the deck scrolls with the page and the chips drive it */
+@media (max-height: 560px) {
+  .lp-track {
+    height: auto;
+  }
+
+  .lp-deck {
+    position: relative;
+    height: auto;
+    min-height: 620px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp *,
+  .lp *::after {
+    transition: none !important;
+    animation: none !important;
   }
 }

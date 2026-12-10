@@ -94,49 +94,83 @@ export const es: Messages = {
       saveSignedOut: "Crear cuenta y guardarlo",
       saveSignedIn: "Guardarlo en tu panel",
     },
-  },
-  howItWorks: {
-    title: "Cómo funciona",
-    intro:
-      "Instagram, TikTok y Facebook abren los links en un navegador interno y apretado donde nadie tiene sesión iniciada. Nuto los manda a la app o al navegador que ya usan.",
-    steps: [
-      {
-        title: "Acorta tu link",
-        body: "Pega un link de YouTube, Spotify o cualquier otra URL. Elige un código corto o deja que Nuto genere uno.",
+    showcase: {
+      title: "Qué hace distinto a un link de Nuto",
+      words: ["video", "vence", "clave", "qr", "clics"],
+      trapped: {
+        title: "Un link normal se queda atrapado en Instagram",
+        body: "Se abre en un navegador apretado, sin sesión iniciada y lejos de la app.",
+        action: "Sácalo de ahí",
+        browser: "Navegador de la app",
+        stuck: "Este video no cabe",
+        signIn: "Inicia sesión para verlo",
       },
-      {
-        title: "Compártelo donde quieras",
-        body: "Ponlo en tu bio de Instagram, en un comentario de TikTok o en una historia.",
-      },
-      {
-        title: "Se abre en la app correcta",
-        body: "Cuando alguien lo toca dentro de una app, Nuto se salta el navegador interno y abre su navegador de verdad o la app nativa.",
-      },
-    ],
-  },
-  features: {
-    title: "Por qué Nuto",
-    items: {
-      bypass: {
-        title: "Sin navegadores internos",
-        body: "Los toques desde Instagram, TikTok o Facebook salen del navegador interno y se abren en Safari o en el navegador predeterminado del teléfono.",
-      },
-      native: {
-        title: "Abre las apps nativas",
-        body: "En Android, YouTube, Spotify, Netflix, Twitch, Instagram, X, WhatsApp, Telegram, Amazon, Google Maps y más se abren directo en sus apps. En iPhone, YouTube, Spotify y WhatsApp.",
-      },
-      password: {
-        title: "Links con contraseña",
-        body: "Quien lo visite escribe una contraseña antes de ser redirigido. Se guarda cifrada con hash, y los intentos fallidos repetidos tienen un límite.",
+      simulator: {
+        inApp: "Si tocan tu link en",
+        onPhone: "desde",
+        goesTo: "y va a",
+        appLabel: "App",
+        phoneLabel: "Teléfono",
+        destinationLabel: "Destino",
+        yourSite: "tu web",
+        exampleCode: "video",
+        verdicts: {
+          none: "Sale solo",
+          maybe: "Sale solo",
+          tap: "Sale con un toque",
+          menu: "Hay que sacarlo a mano",
+        },
+        targets: {
+          app: (name: string) => `la app de ${name}`,
+          safari: "Safari",
+          browser: "el navegador del teléfono",
+        },
+        stops: { safari: "Safari", browser: "Su navegador" },
+        details: {
+          none: (_app: string, target: string) =>
+            `Nuto abre ${target} sin mostrar nada en el medio.`,
+          maybe: (app: string, target: string) =>
+            `Nuto abre ${target} apenas carga. Si ${app} lo frena, queda un botón.`,
+          tap: (app: string, target: string) =>
+            `${app} solo deja salir si la persona toca. Nuto le pone un botón hacia ${target}.`,
+          menu: (app: string) =>
+            `${app} bloquea la salida. Nuto explica cómo salir desde el menú y deja copiar el link.`,
+        },
+        noApp: "Si no tiene la app, abre la web.",
+        offersApp: (name: string) => `También ofrece un botón directo a ${name}.`,
       },
       expiry: {
-        title: "Links que vencen",
-        body: "Elige una fecha y hora; después de eso, el link deja de redirigir. El panel muestra los clics y la última visita de cada link.",
+        title: "Este link vence en segundos",
+        expired: "Ya venció",
+        body: "Eliges fecha y hora. Después, deja de llevar a cualquier parte.",
+      },
+      password: {
+        locked: {
+          title: "Este link pide contraseña",
+          body: "Solo entra quien la sabe. Prueba con “nuto”.",
+        },
+        wrong: {
+          title: "Esa no es",
+          body: "Aquí no entra cualquiera. Prueba con “nuto”.",
+        },
+        open: {
+          title: "Contraseña correcta",
+          body: "Aquí tu visita ya estaría viendo el link de verdad.",
+        },
+        label: "Contraseña",
+        enter: "Entrar",
+        lockAgain: "Cerrar otra vez",
+      },
+      qr: {
+        title: "Cada link trae su QR",
+        body: "Escanea este, sí funciona. Y Nuto sabe cuándo alguien llegó por él.",
+        label: "Código QR que abre nuto.dev",
+      },
+      clicks: {
+        title: "Sabes a qué hora te visitan",
+        body: "Clics por hora, país, app y teléfono. Nunca guardamos la IP. Datos de ejemplo.",
       },
     },
-    disclaimerBefore: "Revisa el",
-    disclaimerLink: "aviso legal",
-    disclaimerAfter: "antes de compartir contenido sensible.",
   },
   faq: {
     title: "Preguntas frecuentes",

@@ -4,9 +4,8 @@ import Header from "@components/header";
 import "@components/landing/landing.css";
 import { Hero } from "@components/landing/hero";
 import Footer from "@/components/footer";
-import { Features } from "@/components/features";
+import { Showcase } from "@components/landing/showcase";
 import { CtaSection } from "@/components/cta-section";
-import { HowItWorks } from "@/components/how-it-works";
 import { Faq } from "@/components/faq";
 import { ogImage, pageMeta, SITE_NAME, SITE_URL } from "@/utils/seo";
 import {
@@ -90,9 +89,8 @@ export default function Home() {
       <Header onLanding className="mb-0" />
       <main className="grow">
         <Hero />
+        <Showcase />
         <div className="c-root flex flex-col items-center">
-          <HowItWorks />
-          <Features />
           <Faq />
           <CtaSection />
         </div>
