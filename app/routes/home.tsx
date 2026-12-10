@@ -1,15 +1,13 @@
-import React from "react";
+import * as React from "react";
 import type { Route } from "./+types/home";
 import Header from "@components/header";
-import Hero from "@components/hero";
+import "@components/landing/landing.css";
+import { Closing } from "@components/landing/closing";
+import { Hero } from "@components/landing/hero";
 import Footer from "@/components/footer";
-import { Features } from "@/components/features";
-// import { Separator } from "@/components/ui/separator";
-import { NameOrigin } from "@/components/name-origin";
-import { CtaSection } from "@/components/cta-section";
-import { HowItWorks } from "@/components/how-it-works";
+import { Showcase } from "@components/landing/showcase";
+import { useHeaderTone } from "@components/landing/use-header-tone";
 import { Faq } from "@/components/faq";
-import { Particles } from "@/components/particles";
 import { ogImage, pageMeta, SITE_NAME, SITE_URL } from "@/utils/seo";
 import {
   LOCALE_TAGS,
@@ -87,21 +85,18 @@ function structuredData(locale: Locale) {
 }
 
 export default function Home() {
+  const header = React.useRef<HTMLElement>(null);
+  useHeaderTone(header);
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-between antialiased">
-      <Header onLanding />
-      <main className="c-root grow flex flex-col items-center justify-start">
+    <div className="lp flex min-h-dvh flex-col antialiased overflow-x-clip">
+      <Header onLanding ref={header} className="lp-header mb-0" />
+      <main className="grow">
         <Hero />
-        <HowItWorks />
-        <Features />
-        {/* <Separator className="my-2 sm:hidden" decorative /> */}
-        <NameOrigin />
-        {/* <Separator className="my-2 sm:hidden" decorative /> */}
+        <Showcase />
         <Faq />
-        <CtaSection />
+        <Closing />
       </main>
-      <Footer />
-      <Particles />
+      <Footer onLanding />
     </div>
   );
 }
