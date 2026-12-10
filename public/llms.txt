@@ -1,17 +1,18 @@
 # Nuto
 
-> Nuto (https://nuto.dev) is a free URL shortener built so that links shared on social media escape in-app browsers. When someone taps a Nuto link inside Instagram, TikTok, Facebook or another app's built-in web view, Nuto sends them to their real browser or straight into the native app (for example YouTube or Spotify) instead.
+> Nuto (https://nuto.dev) is a free URL shortener built so that links shared on social media escape in-app browsers. When someone taps a Nuto link inside Instagram, Facebook, Threads or another app's built-in web view, Nuto sends them to their real browser or into the native app (for example YouTube or Spotify) instead. The name is short for *diminuto*, Spanish for tiny.
 
 Nuto is a personal, non-commercial project by Andres Estrada. It's open source, runs on Cloudflare Workers, and is available in English and Spanish.
 
 ## What it does
 
-- **Escapes in-app browsers.** Nuto detects in-app browsers from the user agent (Instagram, Facebook, Messenger, Threads, TikTok, X, Snapchat, LinkedIn, WhatsApp, Telegram, Pinterest, Reddit, Discord, LINE, WeChat and others). On iOS it reopens the link in Safari (`x-safari-https://…`); on Android it hands it to the default browser with an intent.
-- **Opens links in their apps.** On Android, links to 20+ apps open in the app instead of the web from any browser, falling back to the web when it isn't installed: YouTube, YouTube Music, Spotify, Apple Music, SoundCloud, Deezer, Amazon Music, Twitch, Netflix, Prime Video, Disney+, Instagram, Threads, TikTok, X, WhatsApp, Telegram, Discord, LinkedIn, Amazon, Mercado Libre and Google Maps. On iOS, YouTube, Spotify and WhatsApp links open their apps from in-app browsers, and other links go to Safari. Computers get a normal redirect.
+- **Escapes in-app browsers.** Nuto detects in-app browsers from the user agent (Instagram, Facebook, Messenger, Threads, TikTok, X, Snapchat, LinkedIn, WhatsApp, Telegram, Pinterest, Reddit, Discord, LINE, WeChat and others). On iOS it reopens the link in Safari or the default browser, on its own where the app allows it and with a button where it needs a tap (Facebook); on Android it hands it to the default browser or the app with an intent. Some apps block every way out (TikTok, X, Snapchat and WeChat on iOS, WeChat on Android): there, Nuto shows how to leave from the app's own menu and lets the visitor copy the link.
+- **Opens links in their apps.** On Android, links to 20+ apps open in the app instead of the web from any browser, falling back to the web when it isn't installed: YouTube, YouTube Music, Spotify, Apple Music, SoundCloud, Deezer, Amazon Music, Twitch, Netflix, Prime Video, Disney+, Instagram, Threads, TikTok, X, WhatsApp, Telegram, Discord, LinkedIn, Amazon, Mercado Libre and Google Maps. On iOS, the page shown inside in-app browsers also offers a button that opens YouTube, Spotify and WhatsApp links in their apps. Computers get a normal redirect.
 - **Custom short codes.** Users pick an alphanumeric short code or get a random one, e.g. `nuto.dev/mytrack`.
 - **Password-protected links.** Visitors must enter a password before being redirected. Passwords are hashed with salted PBKDF2, and attempts are rate limited.
 - **Expiring links.** A link can expire at a set date and time. After that it answers with HTTP 410 Gone.
-- **Click counts.** The dashboard shows the number of clicks and the last click for each link.
+- **QR codes.** Every link has one, as SVG or PNG. Scans are counted apart from taps.
+- **Analytics.** The dashboard shows clicks over time and a live view, plus countries, devices, the apps visitors come from and QR scans.
 
 ## Pricing and limits
 
@@ -21,7 +22,7 @@ Nuto is a personal, non-commercial project by Andres Estrada. It's open source, 
 
 ## Privacy
 
-- For each click, Nuto stores only the timestamp, the country derived by Cloudflare and a truncated user agent.
+- For each click, Nuto stores only the timestamp, the country derived by Cloudflare, a truncated user agent, the kind of device (iOS, Android, desktop or other), the in-app browser it came from and whether it came from a QR code.
 - IP addresses are never stored in application data.
 - Link passwords are stored hashed (and encrypted so the owner can see them), never in plaintext.
 
@@ -34,7 +35,7 @@ Nuto is a personal, non-commercial project by Andres Estrada. It's open source, 
 
 ## En español
 
-Nuto está disponible en español (español neutro latinoamericano). Es un acortador de links gratuito: los links que se comparten en redes se saltan el navegador interno de Instagram, TikTok o Facebook y abren el navegador de verdad o la app nativa (por ejemplo YouTube o Spotify). Incluye links con contraseña, links con fecha de vencimiento y conteo de clics, sin guardar direcciones IP.
+Nuto está disponible en español (español neutro latinoamericano). Es un acortador de links gratuito: los links que se comparten en redes salen del navegador interno de apps como Instagram, Facebook o Threads y abren el navegador de verdad o la app nativa (por ejemplo YouTube o Spotify). Incluye links con contraseña, links con fecha de vencimiento, códigos QR y estadísticas de clics, sin guardar direcciones IP.
 
 - [Inicio](https://nuto.dev/es): qué hace Nuto y cómo empezar
 - [Política de privacidad](https://nuto.dev/es/privacy): datos que se procesan, cookies y terceros

@@ -10,7 +10,7 @@ export const es: Messages = {
   meta: {
     homeTitle: "Nuto · Links cortos que se abren en la app",
     homeDescription:
-      "Acortador de links gratis: tus links se saltan el navegador interno de Instagram y TikTok y abren YouTube, Spotify y Apple Music en sus apps. Incluye links con contraseña y con fecha de vencimiento.",
+      "Acortador de links gratis: tus links salen de navegadores internos como el de Instagram y abren YouTube, Spotify o tu navegador. Con contraseña, vencimiento, códigos QR y estadísticas.",
     privacyTitle: "Política de privacidad · Nuto",
     privacyDescription:
       "Qué datos procesa Nuto y para qué: datos de la cuenta y de los links, clics por país y user agent, sin guardar direcciones IP, y contraseñas de links cifradas.",
@@ -26,12 +26,13 @@ export const es: Messages = {
     appDescription:
       "Acortador de links que escapa de los navegadores internos de las apps y abre YouTube, Spotify y otros links en sus apps nativas.",
     features: [
-      "Escapa del navegador interno de Instagram, TikTok y Facebook",
-      "Abre links de YouTube, Spotify, Netflix, Amazon y más de 20 apps en sus apps nativas",
+      "Sale del navegador interno de Instagram, Facebook, Threads y otras apps",
+      "Abre links de YouTube, Spotify, Netflix, Amazon y más de 20 apps en sus apps nativas en Android",
       "Códigos cortos personalizados",
       "Links con contraseña",
       "Links con fecha de vencimiento",
-      "Conteo de clics",
+      "Códigos QR",
+      "Estadísticas de clics sin guardar direcciones IP",
     ],
   },
   common: {

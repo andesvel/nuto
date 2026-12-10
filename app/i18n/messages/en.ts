@@ -10,7 +10,7 @@ export const en = {
   meta: {
     homeTitle: "Nuto · Short links that open in native apps",
     homeDescription:
-      "Free URL shortener whose links skip Instagram and TikTok in-app browsers and open YouTube, Spotify and Apple Music in their native apps. Password protection and expiring links included.",
+      "Free URL shortener whose links leave in-app browsers like Instagram's and open YouTube, Spotify or your real browser. Passwords, expiry dates, QR codes and click stats included.",
     privacyTitle: "Privacy policy · Nuto",
     privacyDescription:
       "What data Nuto processes and why: account and link data, click counts by country and user agent, no stored IP addresses, and encrypted link passwords.",
@@ -26,12 +26,13 @@ export const en = {
     appDescription:
       "URL shortener whose links escape in-app browsers and open YouTube, Spotify and other links in their native apps.",
     features: [
-      "Escape Instagram, TikTok and Facebook in-app browsers",
-      "Open YouTube, Spotify, Netflix, Amazon and 20+ other apps' links in their native apps",
+      "Escape the in-app browsers of Instagram, Facebook, Threads and others",
+      "Open YouTube, Spotify, Netflix, Amazon and 20+ other apps' links in their native apps on Android",
       "Custom short codes",
       "Password-protected links",
       "Expiring links",
-      "Click counts",
+      "QR codes",
+      "Click analytics without storing IP addresses",
     ],
   },
   common: {
