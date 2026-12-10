@@ -56,6 +56,9 @@ export default async function handleRequest(
   }
 
   responseHeaders.set("Content-Type", "text/html");
+  // Browsers keep a 410 for good unless told otherwise, and an expired link
+  // can be renewed
+  if (responseStatusCode >= 400) responseHeaders.set("Cache-Control", "no-store");
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
     responseHeaders.set(name, value);
   }
