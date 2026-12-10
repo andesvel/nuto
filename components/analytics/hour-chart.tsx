@@ -42,17 +42,21 @@ export function HourChart({
         <span>18</span>
         <span>23</span>
       </div>
-      <table className="sr-only">
-        <caption>{caption}</caption>
-        <tbody>
-          {values.map((value, hour) => (
-            <tr key={hour}>
-              <th scope="row">{`${String(hour).padStart(2, "0")}:00`}</th>
-              <td>{value}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {/* On the wrapper: a table ignores sr-only's 1px height and would
+          lengthen the page. */}
+      <div className="sr-only">
+        <table>
+          <caption>{caption}</caption>
+          <tbody>
+            {values.map((value, hour) => (
+              <tr key={hour}>
+                <th scope="row">{`${String(hour).padStart(2, "0")}:00`}</th>
+                <td>{value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
