@@ -1,10 +1,11 @@
-import React from "react";
+import * as React from "react";
 import type { Route } from "./+types/home";
 import Header from "@components/header";
 import "@components/landing/landing.css";
 import { Hero } from "@components/landing/hero";
 import Footer from "@/components/footer";
 import { Showcase } from "@components/landing/showcase";
+import { useHeaderTone } from "@components/landing/use-header-tone";
 import { CtaSection } from "@/components/cta-section";
 import { Faq } from "@/components/faq";
 import { ogImage, pageMeta, SITE_NAME, SITE_URL } from "@/utils/seo";
@@ -84,9 +85,11 @@ function structuredData(locale: Locale) {
 }
 
 export default function Home() {
+  const header = React.useRef<HTMLElement>(null);
+  useHeaderTone(header);
   return (
     <div className="lp flex min-h-dvh flex-col antialiased overflow-x-clip">
-      <Header onLanding className="mb-0" />
+      <Header onLanding ref={header} className="lp-header mb-0" />
       <main className="grow">
         <Hero />
         <Showcase />

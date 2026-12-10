@@ -7,7 +7,7 @@ import {
   UserButton,
   SignInButton,
 } from "@clerk/react-router";
-import { LogIn } from "lucide-react";
+import { LayoutDashboard, LogIn } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
 import { Button } from "./ui/button";
 import { Input } from "@ui/input";
@@ -69,8 +69,8 @@ export default function Header({
 }) {
   const t = useT();
   const navigation = useNavigation();
-  // Dashboard and landing: a separator-colored edge once content scrolls under
-  const showScrollEdge = !!onDashboard || !!analyticsToolbar || !!onLanding;
+  // Dashboard: a separator-colored edge once content scrolls under
+  const showScrollEdge = !!onDashboard || !!analyticsToolbar;
   const scrolled = useScrolled(showScrollEdge);
   const isNavigatingToDashboard =
     navigation.state === "loading" &&
@@ -112,7 +112,7 @@ export default function Header({
                 </SignedIn>
               )}
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 sm:gap-4">
               <LanguageSwitcher />
               {!onDocs && <ThemeSwitcher />}
               <div className="flex items-center">
@@ -131,16 +131,30 @@ export default function Header({
               {!hideSession && (
                 <>
                   <SignedIn>
+                    {onLanding && (
+                      <Button asChild variant="ghost" className="max-sm:px-2.5">
+                        <Link to="/dashboard" viewTransition>
+                          {isNavigatingToDashboard ? (
+                            <Loader className="animate-spin" />
+                          ) : (
+                            <LayoutDashboard />
+                          )}
+                          <span className="max-sm:sr-only">
+                            {t.header.goToDashboard}
+                          </span>
+                        </Link>
+                      </Button>
+                    )}
                     <UserButton />
                   </SignedIn>
                   <SignedOut>
                     <SignInButton mode="modal">
-                      <Button variant="ghost" className="group">
+                      <Button variant="ghost" className="group max-sm:px-2.5">
                         <LogIn
                           size={18}
                           className="duration-300 group-hover:translate-x-0.5"
                         />
-                        <span>{t.header.signIn}</span>
+                        <span className="max-sm:sr-only">{t.header.signIn}</span>
                       </Button>
                     </SignInButton>
                   </SignedOut>

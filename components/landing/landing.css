@@ -3,6 +3,67 @@
  * changes color. The rest of the landing is plain Tailwind.
  */
 
+/*
+ * Header: takes the color of what's behind it, and each item goes black or
+ * white on its own. use-header-tone.ts sets the attributes.
+ */
+@property --lp-tint {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --lp-tint-amount {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 30%;
+}
+
+.lp-header {
+  --lp-tint: var(--background);
+  background: color-mix(in srgb, var(--lp-tint) var(--lp-tint-amount), transparent);
+  backdrop-filter: blur(8px) saturate(1.5);
+  transition:
+    --lp-tint 0.25s,
+    --lp-tint-amount 0.25s,
+    backdrop-filter 0.25s;
+}
+
+/* Over bars or huge letters a light blur turns into stripes. The amounts of
+   tint are repeated in use-header-tone.ts. */
+.lp-header[data-busy] {
+  --lp-tint-amount: 64%;
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+
+.lp-header :is(a, button) {
+  transition:
+    color 0.22s,
+    background-color 0.15s;
+}
+
+.lp-header [data-tone="light"] {
+  color: #fff;
+}
+
+.lp-header [data-tone="dark"] {
+  color: #18181b;
+}
+
+.lp-header [data-tone] svg {
+  color: inherit;
+}
+
+.lp-header button[data-tone]:hover,
+.lp-header a[data-slot="button"]:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+/* The logo keeps the brand color on white */
+.lp-header [data-tone]:not([data-bright]) svg.fill-primary {
+  fill: currentColor;
+}
+
 .lp-title {
   font-weight: 800;
   font-size: clamp(25px, 3vw, 38px);
