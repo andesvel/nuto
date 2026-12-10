@@ -7,7 +7,7 @@ import { useT } from "@/app/i18n";
 export function Faq() {
   const t = useT();
   return (
-    <section id="faq" className="c-root scroll-mt-16 py-[clamp(64px,10vw,130px)]">
+    <section id="faq" className="c-root py-[clamp(64px,10vw,130px)]">
       <div className="grid gap-x-[6vw] gap-y-7 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
         <h2 className="text-[clamp(38px,6vw,84px)] leading-none font-extrabold tracking-[-0.04em]">
           {t.faq.title}
